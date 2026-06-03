@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect x="0" y="0" width="1200" height="720" fill="#f7f9fb"/>
+  <text x="64" y="80" font-size="36">Document thesis</text>
+  <text x="64" y="140" font-size="22">Evidence, turn, and recommended reading path.</text>
+  <rect x="64" y="190" width="460" height="220" fill="#ffffff" stroke="#ccd5df"/>
+  <text x="96" y="250" font-size="24">Diagnosis</text>
+  <rect x="676" y="190" width="460" height="220" fill="#ffffff" stroke="#ccd5df"/>
+  <text x="708" y="250" font-size="24">Plan</text>
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lark Doc Visual Guide"
+  short_description: "Turn Lark docs and Minutes into clear visual reading guides"
+  default_prompt: "Use $lark-doc-visual-guide to turn this Feishu/Lark document or Minutes link into a clear single visual reading guide."
