@@ -39,6 +39,13 @@ The checker catches deterministic issues:
 - Missing non-empty text.
 - Too few visible drawing/text elements.
 - Unsupported SVG features such as `filter`, `clipPath`, `mask`, `pattern`, and `radialGradient`.
+- Warning when no provenance/source text is present.
+- Warning when text baselines sit too close to a card bottom.
+- Warning when provenance/source text sits too close to the canvas bottom.
+- Warning when a Chinese guide uses English structural labels such as `So what`.
+- Warning when a decision metric appears without nearby evidence context such as
+  sample, scope, threshold, date window, or unread-source caveat.
+- Warning when a Chinese guide contains a cluster of unexplained internal abbreviations.
 
 The checker does not prove the graphic is beautiful, complete, or unclipped. It is a fast gate before visual inspection.
 
@@ -63,11 +70,21 @@ Prefer:
 - Positive `width`, `height`, and `viewBox`.
 - Real text nodes, not outlined text paths.
 - Orthogonal connectors for process and architecture diagrams.
+- Provenance text that names the source and says whether the original was modified
+  or the artifact was generated locally/read-only.
+- Visible disclosure when a referenced sheet, whiteboard, link, or embedded resource
+  could not be read and therefore was not used as evidence.
+- An impact label for unread critical resources: no impact, detail only, or
+  could change judgment.
+- At least 16-24px of visual breathing room below the last line inside cards.
+- At least 32-40px between provenance/source text baselines and the canvas bottom.
 
 Avoid:
 - `<filter>`, `<radialGradient>`, `<pattern>`, `<clipPath>`, and `<mask>`.
 - Tiny text that is only readable after zooming.
 - Text placed exactly at card edges.
+- Card body text whose final baseline is within roughly 18px of the card bottom.
+- Source/provenance text pressed against the canvas edge.
 - Source screenshots as the only evidence when the user needs an editable guide.
 
 ## Visual Inspection Checklist
@@ -80,6 +97,11 @@ Before claiming completion, inspect the rendered output when possible:
 - Evidence supports the thesis.
 - The turning point is visually distinct.
 - The "so what" or decision implication is visible.
+- Prominent numbers have denominator, sample, scope, or caveat when needed.
+- Source/provenance text is present, readable, and not pressed against the canvas edge.
+- Any inaccessible referenced resources are named in a short visible note.
+- Unread critical sources say whether they only affect details or could change the judgment.
+- Internal abbreviations are explained once or collected in a compact glossary.
 - The artifact dimensions match the intended output, not a cropped thumbnail.
 
 Do not rely on macOS Quick Look thumbnails for wide SVGs; they may crop or square the preview. Do not use `sips` as the primary SVG renderer; it is not reliable for SVG input. Verify actual rendered dimensions.

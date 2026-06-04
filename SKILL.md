@@ -2,7 +2,7 @@
 name: lark-doc-visual-guide
 description: Use when turning Feishu/Lark Wiki, Docx, docs, Minutes/妙记 links, meeting notes, long analysis notes, or whiteboard-heavy documents into a single visual reading guide, executive infographic, overview diagram, document map, or reading path.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Lark Doc Visual Guide

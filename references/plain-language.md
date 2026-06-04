@@ -29,6 +29,13 @@ Before writing the visible SVG text:
    - What needs to happen next.
    - What risk to avoid.
 4. Scan the visible copy for packaging words and remove them unless they are source-critical.
+5. Match structural labels to the source language. If the guide is mostly Chinese,
+   localize labels such as `So what`, `Turning point`, `Recommended reading path`,
+   `Source`, and `Label note`.
+6. Explain unavoidable abbreviations once, either inline or in a compact
+   `关键口径` / `术语说明` note. Do this before using several internal tokens
+   such as `LT`, `Q-P RAG`, `US/ROW`, `ADSO`, `USTS`, `GSB`, `CUPED`,
+   `GMV`, or `AOV` in visible copy.
 
 ## Avoid In Visible Output
 
@@ -38,6 +45,13 @@ Avoid labels that call attention to the style:
 - "in other words"
 - "plain explanation"
 - "jargon translation"
+
+Avoid English structural labels in a Chinese guide unless they are source terms:
+- "So what" -> "这意味着什么" or "决策含义"
+- "Turning point" -> "转折点"
+- "Recommended reading path" -> "建议阅读路径"
+- "Source" -> "来源"
+- "Label note" -> "标签说明"
 
 Avoid defaulting to abstract packaging words:
 - value proof / 价值证明
@@ -83,6 +97,9 @@ Use section labels that name the real issue:
 Before rendering, check:
 - Would a non-attendee who understands the business know what happened?
 - Are unavoidable abbreviations explained once, such as `LT`, `US`, or `query`?
+- If the guide keeps 3+ internal abbreviations, does it include a glossary or
+  first-use explanation?
+- Are structural labels in the same language as the guide?
 - Are section titles useful without the body text?
 - Did the output remove visible "plain version" labels?
 - Does each card say a concrete thing, not only a category?

@@ -37,6 +37,21 @@ If a macOS Keychain or auth sandbox error blocks a Lark read, retry only through
 
 For Feishu/Lark Minutes, follow [lark-minutes.md](lark-minutes.md). Use the exported transcript as the primary source when the user asks to summarize, extract, or make a visual guide from meeting content. Built-in AI summaries, todos, and chapters can help orient the read, but should not replace transcript-based analysis.
 
+## Access Gap Impact
+
+When a referenced sheet, whiteboard, image, Libra report, linked wiki, or source
+document is not read, classify the impact before drawing:
+
+| Impact | Meaning | Visible note |
+| --- | --- | --- |
+| No impact | The source itself says enough; the link is background or duplicate evidence. | `未下钻外链，不影响主结论。` |
+| Detail only | The link may add examples or exact rows, but should not change the thesis. | `未下钻，只影响细节。` |
+| Could change judgment | The unread source may alter a metric, launch call, risk, or recommendation. | `未下钻，可能改变判断。` |
+
+Use the stronger label when unsure. Do not put a strong rollout or priority
+claim next to an unread critical report without saying whether the gap could
+change the judgment.
+
 ## Text-Only Fallback
 
 When no Lark access exists:
@@ -58,5 +73,5 @@ Evidence that changes the conclusion:
 Turning point:
 Recommended reading path:
 Embedded resources to inspect:
-Access gaps:
+Access gaps and impact:
 ```

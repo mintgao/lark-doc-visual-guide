@@ -23,6 +23,8 @@ If two forms seem plausible, choose the one that best answers the user's likely 
 - Use cards for repeated claims or stages, not for every paragraph.
 - Keep labels short; move nuance into captions or the final answer.
 - Preserve the source language, but do not preserve source jargon when it blocks reader comprehension.
+- If a reading path uses arrows, the arrow direction must match the intended reading order.
+  When the order is uncertain or wraps across rows, use numbered steps instead of directional arrows.
 
 ## Visual Hierarchy
 
@@ -42,6 +44,7 @@ Strong hierarchy usually means:
 | Too many metrics | Keep only numbers that change the conclusion. |
 | Decorative icons dominate | Remove decoration that does not encode meaning. |
 | Long CJK text overflows | Shorten labels and allocate more width for text. |
+| Reading path arrows contradict the text | Use numbered path labels or redraw arrows in the actual reading direction. |
 
 ## Density Targets
 

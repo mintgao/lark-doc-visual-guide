@@ -19,10 +19,31 @@ Capture:
 ## Extraction Rules
 
 - Preserve exact metrics when they support the conclusion.
+- For every prominent metric, keep the decision-critical denominator or scope:
+  sample size, TopN, search type, date window, experiment arm, or geography.
 - Compress repeated examples that prove the same point.
 - Separate stated claims from inferred claims.
 - Keep caveats that prevent a wrong decision.
+- When the source says the sample is small, significance is weak, or a metric is unstable,
+  carry that caveat into the guide instead of letting the number look decisive.
 - Prefer one sharp thesis over several vague themes.
+
+## Decision Metric Minimum Evidence Package
+
+When a number changes the recommendation, keep the smallest context needed to
+avoid a wrong decision. This is especially important for `显著`, `不显著`,
+`Meet`, `Below`, `pvalue`, target gaps, `pp`, and launch or rollout calls.
+
+Include at least the relevant items:
+- Date window or experiment period.
+- Experiment arm, segment, geography, or traffic scope.
+- Sample size or denominator when the source provides one.
+- Threshold, target, or baseline used to judge Meet/Below.
+- Significance caveat, instability caveat, or "not independently recomputed".
+- Unread linked source note if a linked report could change the interpretation.
+
+Do not let a single green number imply "safe to launch" when the same source
+shows country, segment, sample, or guardrail risks.
 
 ## Inference Labels
 
@@ -41,6 +62,7 @@ Keep:
 - Explicit conclusions and callouts.
 - Metrics, owners, stages, loops, or thresholds that change the decision.
 - Risks, assumptions, or open questions that affect adoption.
+- Metric definitions that prevent confusing supply, ranking, quality, and outcome measures.
 
 Drop or compress:
 - SQL, sampling notes, raw table rows, and screenshots unless they are the evidence.
@@ -64,3 +86,7 @@ Zones:
 So what:
 Reading path:
 ```
+
+The sketch fields may use English internally, but visible labels should be localized
+to the source language. For a Chinese guide, render `Turn` as `转折点`,
+`So what` as `这意味着什么` or `决策含义`, and `Reading path` as `建议阅读路径`.
