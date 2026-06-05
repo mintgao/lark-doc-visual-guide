@@ -2,7 +2,7 @@
 name: lark-doc-visual-guide
 description: Use when turning Feishu/Lark Wiki, Docx, docs, Minutes/妙记 links, meeting notes, long analysis notes, or whiteboard-heavy documents into a single visual reading guide, executive infographic, overview diagram, document map, or reading path.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Lark Doc Visual Guide
@@ -12,6 +12,17 @@ metadata:
 Create a one-page visual guide that helps a reader understand a long source before reading it. The guide must expose the source's thesis, evidence, turning point, recommended reading path, and decision implication.
 
 Default to local artifacts and no source mutation. Insert an image, create a whiteboard, or update a Lark document only when the user explicitly asks.
+
+## Portable Agent Contract
+
+For Codex, Trae, and other external agents, follow this contract before using any phase-specific reference:
+
+- First resolve the skill directory. If the platform does not expose an automatic skill path, use the absolute repository path supplied by the user as `<skill-dir>`.
+- Run `python3 <skill-dir>/scripts/check_environment.py` when Python is available. If it cannot run, continue in `text-only` mode and say validation could not run.
+- Do not fabricate Lark content. If a private Lark URL, Minutes URL, linked sheet, whiteboard, or embedded resource cannot be read, say so and ask for exported Markdown, transcript, or pasted text.
+- Keep the original source read-only by default. Only insert, upload, create, overwrite, or update Lark content when the user explicitly asks.
+- Deliver SVG and PNG for local visual artifacts whenever rendering tools are available. If PNG rendering is unavailable, deliver the SVG or visual plan and name the missing renderer.
+- In the final response, provide artifact paths, state whether the original document was modified, and mention unread sections or embedded resources that could affect the judgment.
 
 ## Preflight
 
@@ -31,6 +42,8 @@ Use the reported mode:
 - `text-only`: produce the visual plan and clearly state that local validation could not run.
 
 For dependency meaning and installation guidance, read [dependencies.md](references/dependencies.md) when the report shows missing tools or the user asks how to install them.
+
+For Trae, non-Codex agents, or other model runtimes, read [agent-compatibility.md](references/agent-compatibility.md) before continuing.
 
 ## Workflow
 
@@ -53,6 +66,7 @@ For dependency meaning and installation guidance, read [dependencies.md](referen
 4. **Rewrite for plain reading**
    - Read [plain-language.md](references/plain-language.md).
    - Translate meeting jargon and abstract packaging into direct business language before drawing.
+   - Run the humanized copy audit there before writing visible SVG text.
    - Do not label visible output as "plain language", "simple version", or "in other words"; the writing itself should be plain.
 
 5. **Choose visual form**
@@ -104,5 +118,6 @@ Load only the reference needed for the current phase:
 | Choosing and designing the visual form | [visual-forms.md](references/visual-forms.md) |
 | Rendering, SVG constraints, and QA checks | [rendering-qa.md](references/rendering-qa.md) |
 | Missing dependency, degraded mode, or installation guidance | [dependencies.md](references/dependencies.md) |
+| Trae, external agents, non-Codex installation, or portable prompts | [agent-compatibility.md](references/agent-compatibility.md) |
 | Optional Lark document, sheet, base, or whiteboard operations | [lark-integration.md](references/lark-integration.md) |
 | Maintaining or releasing this skill | [maintenance.md](references/maintenance.md) |

@@ -36,6 +36,41 @@ Before writing the visible SVG text:
    `关键口径` / `术语说明` note. Do this before using several internal tokens
    such as `LT`, `Q-P RAG`, `US/ROW`, `ADSO`, `USTS`, `GSB`, `CUPED`,
    `GMV`, or `AOV` in visible copy.
+7. Run the humanized copy audit below on every visible title, section label,
+   card sentence, and conclusion before rendering. Preserve metrics, scope,
+   source caveats, and inference labels while doing this pass.
+
+## Humanized Copy Audit
+
+Use this as a final pass to remove AI-sounding or consultant-sounding residue.
+The goal is not to add personality. The goal is to make the guide sound like a
+colleague who understood the source and is saying the concrete point.
+
+Replace or remove:
+- Significance inflation: do not turn a small observation into a "pivotal
+  transformation", "deep change", or "strategic milestone".
+- Vague authority: avoid "experts believe", "data shows", or "the team proved"
+  unless the source names the owner, metric, or evidence.
+- Formulaic contrast: replace "not only X, but also Y" with the actual decision
+  or tradeoff.
+- Rule-of-three filler: avoid three-part lists that sound balanced but do not
+  reflect three source-backed points.
+- Promotional verbs: replace "empower", "unlock", "showcase", "boast",
+  "赋能", "释放", "打造", and "彰显" with what changed, who acts, or what
+  result moved.
+- Signposting: remove "here is", "let's look at", "in conclusion", "下面从",
+  and similar visible setup text.
+- Generic endings: avoid "future looks bright", "持续推进", "迈向成功", or
+  "形成闭环" unless the source says what will happen next and how it will be
+  checked.
+
+Do not:
+- Drop a denominator, time window, target, baseline, confidence caveat, or
+  unread-source note just to make a sentence shorter.
+- Replace a precise source term with a casual phrase when the term is a real
+  metric, product name, team name, experiment arm, or legal/compliance label.
+- Add emotional warmth, jokes, or first-person voice to executive or decision
+  guides unless the source itself uses that voice.
 
 ## Avoid In Visible Output
 
@@ -91,6 +126,9 @@ Use section labels that name the real issue:
 | Q3 OKR 建议拆法 | Q3 可以拆成四件事 |
 | 决策守门 | 要防什么 |
 | 图文优势价值是否成立 | 图文是不是真的更适合某些搜索 |
+| AI Search 正在开启搜索体验的深度变革 | AI Search 现在卡在两件事：答案质量不稳，评估口径还没统一 |
+| 这不仅是指标提升，更是业务价值闭环 | 点击涨了还不够，要看长期留存和负反馈有没有变坏 |
+| 在复杂挑战下持续推进高质量增长 | 现在的问题是好内容不够，排序也没有稳定把它推上去 |
 
 ## Final Copy Check
 
@@ -102,4 +140,6 @@ Before rendering, check:
 - Are structural labels in the same language as the guide?
 - Are section titles useful without the body text?
 - Did the output remove visible "plain version" labels?
+- Did the output remove AI-sounding inflation, vague authority, formulaic
+  contrast, promotional verbs, and generic endings?
 - Does each card say a concrete thing, not only a category?
