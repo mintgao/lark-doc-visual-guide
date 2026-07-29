@@ -1,7 +1,7 @@
 interface:
   display_name: "Lark Doc Visual Guide"
   short_description: "Portable guide for turning Lark sources into visual reading guides"
-  default_prompt: "Use $lark-doc-visual-guide at <skill-dir> to turn this source into a one-page visual reading guide. First read SKILL.md and run the environment check if possible. If direct Lark access is unavailable, ask for exported Markdown, transcript, or pasted text. Produce SVG and PNG when rendering tools are available, and do not modify the original Lark document unless explicitly asked."
+  default_prompt: "Use $lark-doc-visual-guide at <skill-dir> to turn this source into a visual reading guide, using portrait long-form mode when I ask for a long image or help understanding the whole source. First read SKILL.md and run the environment check if possible. If direct Lark access is unavailable, ask for exported Markdown, transcript, or pasted text. Produce SVG and PNG when rendering tools are available, keeping the SVG editable and rendering the PNG at 2x by default, and do not modify the original Lark document unless explicitly asked."
 compatibility:
   intended_agents:
     - "Trae"

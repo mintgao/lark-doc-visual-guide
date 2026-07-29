@@ -6,7 +6,8 @@
 2. Run static SVG checks when the artifact is SVG.
 3. Render the required PNG preview with `scripts/render_svg_png.py`.
 4. Inspect the preview for layout, text, and source coverage.
-5. Deliver both source and PNG preview paths.
+5. Deliver both source and PNG preview paths. Show the PNG inline when the
+   client supports local image previews.
 
 Use the bundled renderer script instead of ad hoc Chrome commands:
 
@@ -24,6 +25,10 @@ The script chooses renderers in this order:
 Dedicated SVG renderers are preferred because they are faster, deterministic, and avoid browser background services. Chrome is only a bounded fallback; the script terminates its process group after the screenshot is written or after the timeout.
 
 For a screen-sized preview, use `--scale 1`. For delivery quality, use the default `--scale 2` unless the user requests a smaller PNG.
+
+For portrait long-form guides, prefer a 1200-1600px SVG source width and allow
+height to follow the argument. Confirm that the 2x PNG dimensions exactly match
+the intended source dimensions multiplied by two.
 
 ## Static SVG Check
 
@@ -103,6 +108,21 @@ Before claiming completion, inspect the rendered output when possible:
 - Unread critical sources say whether they only affect details or could change the judgment.
 - Internal abbreviations are explained once or collected in a compact glossary.
 - The artifact dimensions match the intended output, not a cropped thumbnail.
+
+For portrait long-form guides, also inspect:
+- The top, middle, and bottom of the actual rendered image, not only a thumbnail.
+- The vertical reading order remains obvious through every section transition.
+- The argument spine appears before detailed evidence.
+- The turning point is visually distinct from ordinary section headers.
+- CJK line breaks read naturally and do not leave isolated punctuation.
+- Cards and tables remain legible at normal mobile or document viewing width.
+- Research method, sample, exclusions, time risk, and inference labels are
+  visible when they limit the conclusion.
+- Source, revision when available, read-only status, and recommended reading
+  path appear near the end without touching the canvas edge.
+
+Static checks cannot certify these long-form properties. Complete a full-image
+visual inspection before delivery.
 
 Do not rely on macOS Quick Look thumbnails for wide SVGs; they may crop or square the preview. Do not use `sips` as the primary SVG renderer; it is not reliable for SVG input. Verify actual rendered dimensions.
 

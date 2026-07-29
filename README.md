@@ -1,6 +1,6 @@
 # Lark Doc Visual Guide
 
-Portable agent skill for turning Feishu/Lark documents, Wiki pages, Minutes, meeting notes, and long analysis notes into a single visual reading guide.
+Portable agent skill for turning Feishu/Lark documents, Wiki pages, Minutes, meeting notes, and long analysis notes into a compact visual reading guide or portrait long-form overview.
 
 The skill produces local visual artifacts by default and only mutates Lark content when explicitly requested.
 
@@ -39,6 +39,12 @@ Ask Codex with the skill name:
 
 ```text
 Use $lark-doc-visual-guide to turn this Feishu/Lark document into a one-page visual reading guide.
+```
+
+For a portrait long-form overview:
+
+```text
+Use $lark-doc-visual-guide to turn this Feishu/Lark document into one long image that helps me understand the whole argument. Humanize all visible copy.
 ```
 
 For external agents, include the path explicitly:
