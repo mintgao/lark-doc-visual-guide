@@ -56,6 +56,12 @@ Whiteboard-heavy scenario:
 Use $lark-doc-visual-guide at <skill-dir> to inspect this document with embedded whiteboards and propose the best single-page guide. Explain which embedded resources matter.
 ```
 
+Portrait long-form scenario:
+
+```text
+Use $lark-doc-visual-guide at <skill-dir> to turn this long source into one portrait long image that helps me understand the whole argument. Humanize all visible copy, preserve research boundaries, and deliver editable SVG plus a 2x PNG.
+```
+
 ## Change Guidelines
 
 - Keep `SKILL.md` concise; move details to references.

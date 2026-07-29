@@ -36,9 +36,33 @@ Before writing the visible SVG text:
    `关键口径` / `术语说明` note. Do this before using several internal tokens
    such as `LT`, `Q-P RAG`, `US/ROW`, `ADSO`, `USTS`, `GSB`, `CUPED`,
    `GMV`, or `AOV` in visible copy.
-7. Run the humanized copy audit below on every visible title, section label,
-   card sentence, and conclusion before rendering. Preserve metrics, scope,
-   source caveats, and inference labels while doing this pass.
+7. Run the Humanizer workflow below on every visible title, section label,
+   card sentence, table cell, conclusion, research boundary, reading path, and
+   source note before rendering.
+
+## Humanizer Workflow
+
+Use the named Humanizer skill when it is available, especially when the user
+explicitly requests Humanizer or asks for a portrait long-form guide.
+
+1. Draft the complete visible copy before drawing.
+2. Pass every visible string through Humanizer, including small labels and
+   provenance text. Do not humanize only the headline paragraphs.
+3. Compare the revised copy against the extraction notes.
+4. Restore any changed metric, denominator, time window, sample, scope,
+   qualification, inference label, or source name.
+5. Scan the final visible copy for punctuation or style constraints required by
+   the installed Humanizer skill.
+
+Humanizer may improve wording and rhythm. It must not:
+- strengthen an observation into proof;
+- turn qualitative evidence into a population estimate;
+- remove a caveat to make a card shorter;
+- replace a real metric, product, team, or experiment name with casual wording;
+- add personality, humor, or first-person opinion to an executive guide.
+
+If no Humanizer skill is available, run the built-in audit below and say in the
+final response that the fallback audit was used.
 
 ## Humanized Copy Audit
 
@@ -143,3 +167,5 @@ Before rendering, check:
 - Did the output remove AI-sounding inflation, vague authority, formulaic
   contrast, promotional verbs, and generic endings?
 - Does each card say a concrete thing, not only a category?
+- Did Humanizer preserve the strength and boundaries of every source claim?
+- Does the research-boundary note read as clearly as the main conclusion?
